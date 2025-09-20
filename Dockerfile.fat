@@ -1,0 +1,10 @@
+FROM python:3.9
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY model.pt inference.py ./
+
+ENTRYPOINT ["python", "inference.py"]
